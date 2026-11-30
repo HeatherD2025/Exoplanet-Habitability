@@ -3,14 +3,14 @@ import moveInReady from "../assets/moveInReady.webp";
 import arcticWonderland from "../assets/arcticWonderland.webp";
 import solarParadise from "../assets/solarParadise.webp";
 import fixerUpper from "../assets/fixerUpper.webp";
-import backgroundImage from "../assets/backgroundImage.webp";
+import missingDataPlanet from "../assets/missingDataPlanet.webp";
 
 const PLANET_IMAGES = {
   temperate: moveInReady,
   arctic: arcticWonderland,
   tropical: solarParadise,
   fixer: fixerUpper,
-  background: backgroundImage,
+  missingData: missingDataPlanet,
 };
 
 interface CardVisuals {
@@ -26,6 +26,7 @@ interface CardVisuals {
 export function getPlanetCardVisuals(planet: Planet): CardVisuals {
   const trait = planet.trait;
   const tempF: number | null | undefined = trait?.equilibriumTemperatureFahrenheit;
+  const habScore: number | null | undefined = trait?.habitabilityScore;
 
   if (
     !trait ||
@@ -33,13 +34,13 @@ export function getPlanetCardVisuals(planet: Planet): CardVisuals {
     tempF === null
   )
     return {
-      imageUrl: PLANET_IMAGES.background,
+      imageUrl: PLANET_IMAGES.missingData,
+      badgeText: "No Data Available",
       badgeColor: "#d3d3d3", // Light gray
       cardStyle: { border: "2px solid #d3d3d3" },
-      badgeText: "No Data Available",
     };
 
-  if (tempF < -500 || tempF > 1500) {
+  if (habScore !== undefined && habScore !== null && habScore < 0.5) {
     return {
       imageUrl: PLANET_IMAGES.fixer,
       badgeText: "Cosmic Fixer-Upper",
