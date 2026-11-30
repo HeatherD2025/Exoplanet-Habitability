@@ -21,13 +21,13 @@ interface CardVisuals {
 /**
  * Determines card visuals using the dynamic front-end climate logic.
  */
-export function getPlanetCardVisuals(planet: Planet): CardVisuals {
+export function getPlanetCardVisuals(planet: Planet,): CardVisuals {
   const trait = planet.trait;
   const tempF = trait?.equilibriumTemperatureFahrenheit;
 
   if (
     !trait ||
-    trait.isIncompleteDataset ||
+    trait.isIncompleteDataset &&
     tempF === undefined ||
     tempF === null
   ) {
