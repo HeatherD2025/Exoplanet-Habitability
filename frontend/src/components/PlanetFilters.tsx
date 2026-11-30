@@ -4,7 +4,7 @@ import "../App.css";
 
 
 export interface FilterState {
-  minScore: number;
+  minScore: number | null;
   maxScore: number | null;
   hideIncomplete: boolean;
   requireAtmosphere: boolean;
@@ -182,17 +182,17 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
                 <Form.Label className="text-secondary small mb-1 text-light">
                   Minimum Neighborhood Grade:{" "}
                   <span className="text-light">
-                    {(filters.minScore * 100).toFixed(0)}% Match
+                    {((filters.minScore ?? 0) * 100).toFixed(0)}% Match
                   </span>
                 </Form.Label>
                 <Form.Range
                   min="0"
                   max="1"
                   step="0.05"
-                  value={filters.minScore}
+                  value={filters.maxScore ?? 0}
                   onChange={(e) =>
                     updateFilters(
-                      { minScore: parseFloat(e.target.value) },
+                      { maxScore: parseFloat(e.target.value) },
                       null,
                     )
                   }
