@@ -27,7 +27,6 @@ export function getPlanetCardVisuals(planet: Planet): CardVisuals {
 
   if (
     !trait ||
-    trait.isIncompleteDataset &&
     tempF === undefined ||
     tempF === null
   ) {
