@@ -49,7 +49,7 @@ export function getPlanetCardVisuals(planet: Planet): CardVisuals {
     };
   }
 
-  if (tempF < 20 && tempF >= -500) {
+  if (habScore > 0.5 && tempF < 20 && tempF >= -500) {
     return {
       imageUrl: PLANET_IMAGES.arctic,
       badgeText: "Arctic Wonderland",
@@ -58,7 +58,7 @@ export function getPlanetCardVisuals(planet: Planet): CardVisuals {
     };
   }
 
-  if (tempF >= 20 && tempF < 80) {
+  if (habScore > 0.5 && tempF >= 20 && tempF < 80) {
     return {
       imageUrl: PLANET_IMAGES.temperate,
       badgeText: "Move-In Ready",
