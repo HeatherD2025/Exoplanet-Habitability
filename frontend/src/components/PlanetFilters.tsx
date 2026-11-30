@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Row, Col, Button, Form, Collapse } from "react-bootstrap";
 import "../App.css";
-import type { Planet } from "../types/planet";
+
 
 export interface FilterState {
   minScore: number;
-  score: number;
+  maxScore: number | null;
   hideIncomplete: boolean;
   requireAtmosphere: boolean;
   climateZone: "all" | "arctic" | "temperate" | "tropical";
@@ -17,20 +17,16 @@ interface PlanetFiltersProps {
 
 const initialFilters: FilterState = {
   minScore: 0.0,
-  score: 0.0,
+  maxScore: null,
   hideIncomplete: false,
   requireAtmosphere: false,
   climateZone: "all",
 };
 
-export default function PlanetFilters(
-  planet: Planet,
-  { onFilterChange }: PlanetFiltersProps,
-) {
+export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
   const [filters, setFilters] = useState<FilterState>(initialFilters);
   const [open, setOpen] = useState(false);
   const [activeLifestyle, setActiveLifestyle] = useState<string | null>(null);
-  const score = planet?.trait?.habitabilityScore;
 
   const updateFilters = (
     newFilters: Partial<FilterState>,
@@ -53,7 +49,7 @@ export default function PlanetFilters(
         updateFilters(
           {
             minScore: 0.75,
-            score: 0.75,
+            maxScore: null,
             hideIncomplete: true,
             requireAtmosphere: true,
             climateZone: "all",
@@ -64,8 +60,8 @@ export default function PlanetFilters(
       case "paradise":
         updateFilters(
           {
-            minScore: 0.3,
-            score: 0.5,
+            minScore: 0.5,
+            maxScore: null,
             hideIncomplete: false,
             requireAtmosphere: true,
             climateZone: "tropical",
@@ -76,8 +72,8 @@ export default function PlanetFilters(
       case "arctic":
         updateFilters(
           {
-            minScore: 0.3,
-            score: 0.5,
+            minScore: 0.5,
+            maxScore: null,
             hideIncomplete: false,
             requireAtmosphere: true,
             climateZone: "arctic",
@@ -89,7 +85,7 @@ export default function PlanetFilters(
         updateFilters(
           {
             minScore: 0.0,
-            score: 0.5,
+            maxScore: 0.49,
             hideIncomplete: false,
             requireAtmosphere: false,
             climateZone: "all",
@@ -126,7 +122,9 @@ export default function PlanetFilters(
                 ? "success"
                 : "outline-success"
             }
-            onClick={() => applyLifestyle("move-in-ready")}
+            onClick={() => {
+              applyLifestyle("move-in-ready");
+            }}
             className="rounded-pill px-3 btn-sm fw-semibold text-dark"
             style={{ backgroundColor: "#beebc4" }}
           >
