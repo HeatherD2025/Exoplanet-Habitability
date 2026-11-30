@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Row, Col, Button, Form, Collapse } from "react-bootstrap";
 import "../App.css";
+import type { Planet } from "../types/planet";
 
 export interface FilterState {
   minScore: number;
+  score: number;
   hideIncomplete: boolean;
   requireAtmosphere: boolean;
   climateZone: "all" | "arctic" | "temperate" | "tropical";
@@ -15,15 +17,20 @@ interface PlanetFiltersProps {
 
 const initialFilters: FilterState = {
   minScore: 0.0,
+  score: 0.0,
   hideIncomplete: false,
   requireAtmosphere: false,
   climateZone: "all",
 };
 
-export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
+export default function PlanetFilters(
+  planet: Planet,
+  { onFilterChange }: PlanetFiltersProps,
+) {
   const [filters, setFilters] = useState<FilterState>(initialFilters);
   const [open, setOpen] = useState(false);
   const [activeLifestyle, setActiveLifestyle] = useState<string | null>(null);
+  const score = planet?.trait?.habitabilityScore;
 
   const updateFilters = (
     newFilters: Partial<FilterState>,
@@ -46,6 +53,7 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
         updateFilters(
           {
             minScore: 0.75,
+            score: 0.75,
             hideIncomplete: true,
             requireAtmosphere: true,
             climateZone: "all",
@@ -57,6 +65,7 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
         updateFilters(
           {
             minScore: 0.3,
+            score: 0.5,
             hideIncomplete: false,
             requireAtmosphere: true,
             climateZone: "tropical",
@@ -68,6 +77,7 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
         updateFilters(
           {
             minScore: 0.3,
+            score: 0.5,
             hideIncomplete: false,
             requireAtmosphere: true,
             climateZone: "arctic",
@@ -79,6 +89,7 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
         updateFilters(
           {
             minScore: 0.0,
+            score: 0.5,
             hideIncomplete: false,
             requireAtmosphere: false,
             climateZone: "all",
@@ -102,69 +113,67 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
           custom options below.
         </p>
       </header>
-     
-        <span className="browse-lifestyles-span text-secondary text-light text-uppercase small tracking-wider p-4 me-2">
-            Browse Lifestyles:
-        </span>
 
-        <div className="d-flex flex-wrap my-3 lifestyle-buttons-container">
+      <span className="browse-lifestyles-span text-secondary text-light text-uppercase small tracking-wider p-4 me-2">
+        Browse Lifestyles:
+      </span>
 
-          <div className="lifestyle-buttons-container d-flex flex-wrap gap-2">
-            <Button
-              variant={
-                activeLifestyle === "move-in-ready"
-                  ? "success"
-                  : "outline-success"
-              }
-              onClick={() => applyLifestyle("move-in-ready")}
-              className="rounded-pill px-3 btn-sm fw-semibold text-dark"
-              style={{ backgroundColor: "#beebc4" }}
-            >
-              Move-In Ready
-            </Button>
-            <Button
-              variant={
-                activeLifestyle === "paradise" ? "danger" : "outline-danger"
-              }
-              onClick={() => applyLifestyle("paradise")}
-              className="rounded-pill px-3 btn-sm fw-semibold text-dark"
-              style={{ backgroundColor: "#edd0cd" }}
-            >
-              Solar Paradise
-            </Button>
-            <Button
-              variant={
-                activeLifestyle === "arctic" ? "primary" : "outline-primary"
-              }
-              onClick={() => applyLifestyle("arctic")}
-              className="rounded-pill px-3 btn-sm fw-semibold text-dark"
-              style={{ backgroundColor: "#a4bbf1" }}
-            >
-              Arctic Wonderland
-            </Button>
-            <Button
-              variant={
-                activeLifestyle === "fixer" ? "warning" : "outline-warning"
-              }
-              onClick={() => applyLifestyle("fixer")}
-              className="rounded-pill px-3 btn-sm fw-semibold text-dark"
-              style={{ backgroundColor: "#efe1b7" }}
-            >
-              Fixer-Upper (As-Is)
-            </Button>
-          </div>
+      <div className="d-flex flex-wrap my-3 lifestyle-buttons-container">
+        <div className="lifestyle-buttons-container d-flex flex-wrap gap-2">
+          <Button
+            variant={
+              activeLifestyle === "move-in-ready"
+                ? "success"
+                : "outline-success"
+            }
+            onClick={() => applyLifestyle("move-in-ready")}
+            className="rounded-pill px-3 btn-sm fw-semibold text-dark"
+            style={{ backgroundColor: "#beebc4" }}
+          >
+            Move-In Ready
+          </Button>
+          <Button
+            variant={
+              activeLifestyle === "paradise" ? "danger" : "outline-danger"
+            }
+            onClick={() => applyLifestyle("paradise")}
+            className="rounded-pill px-3 btn-sm fw-semibold text-dark"
+            style={{ backgroundColor: "#edd0cd" }}
+          >
+            Solar Paradise
+          </Button>
+          <Button
+            variant={
+              activeLifestyle === "arctic" ? "primary" : "outline-primary"
+            }
+            onClick={() => applyLifestyle("arctic")}
+            className="rounded-pill px-3 btn-sm fw-semibold text-dark"
+            style={{ backgroundColor: "#a4bbf1" }}
+          >
+            Arctic Wonderland
+          </Button>
+          <Button
+            variant={
+              activeLifestyle === "fixer" ? "warning" : "outline-warning"
+            }
+            onClick={() => applyLifestyle("fixer")}
+            className="rounded-pill px-3 btn-sm fw-semibold text-dark"
+            style={{ backgroundColor: "#efe1b7" }}
+          >
+            Fixer-Upper (As-Is)
+          </Button>
         </div>
+      </div>
 
-        <Button
-          variant="link"
-          onClick={() => setOpen(!open)}
-          aria-controls="advanced-search-panel"
-          aria-expanded={open}
-          className="advanced-search-dropdown-button text-secondary text-light text-uppercase small tracking-wider px-4 me-2"
-        >
-          {open ? "Hide Advanced Options ▴" : "Configure Custom Amenities ▾"}
-        </Button>
-  
+      <Button
+        variant="link"
+        onClick={() => setOpen(!open)}
+        aria-controls="advanced-search-panel"
+        aria-expanded={open}
+        className="advanced-search-dropdown-button text-secondary text-light text-uppercase small tracking-wider px-4 me-2"
+      >
+        {open ? "Hide Advanced Options ▴" : "Configure Custom Amenities ▾"}
+      </Button>
 
       <Collapse in={open}>
         <div id="advanced-search-panel">
@@ -202,7 +211,16 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
                   size="sm"
                   value={filters.climateZone}
                   onChange={(e) =>
-                    updateFilters({ climateZone: e.target.value as "all" | "arctic" | "temperate" | "tropical" }, null)
+                    updateFilters(
+                      {
+                        climateZone: e.target.value as
+                          | "all"
+                          | "arctic"
+                          | "temperate"
+                          | "tropical",
+                      },
+                      null,
+                    )
                   }
                 >
                   <option value="all">All Ecosystems</option>
