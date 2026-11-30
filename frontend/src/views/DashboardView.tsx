@@ -12,6 +12,7 @@ interface DashboardViewProps {
 export default function DashboardView({ planets }: DashboardViewProps) {
   const [activeFilters, setActiveFilters] = useState<FilterState>({
     minScore: 0.0,
+    maxScore: null,
     hideIncomplete: false,
     requireAtmosphere: false,
     climateZone: "all",
@@ -26,7 +27,19 @@ export default function DashboardView({ planets }: DashboardViewProps) {
     }
 
     // Habitability Grade Filter
-    if (trait.habitabilityScore < activeFilters.minScore) return false;
+    if (
+      activeFilters.minScore !== null &&
+      trait.habitabilityScore !== null &&
+      trait.habitabilityScore < activeFilters.minScore
+    ) return false;
+
+    // Inspection Records (Complete vs Incomplete) Filter
+    if (
+      activeFilters.maxScore !== null &&
+      trait.habitabilityScore !== null &&
+      trait.habitabilityScore >= activeFilters.maxScore
+    ) 
+    return false;
 
     // Inspection Records (Complete vs Incomplete) Filter
     if (activeFilters.hideIncomplete && trait.isIncompleteDataset) return false;

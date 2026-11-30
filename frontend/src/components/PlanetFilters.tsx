@@ -28,6 +28,7 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
   const [open, setOpen] = useState(false);
   const [activeLifestyle, setActiveLifestyle] = useState<string | null>(null);
 
+  
   const updateFilters = (
     newFilters: Partial<FilterState>,
     lifestyleKey: string | null = null,
@@ -37,12 +38,14 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
     setActiveLifestyle(lifestyleKey);
     onFilterChange(updated);
   };
+  
 
   const applyLifestyle = (type: string) => {
     if (activeLifestyle === type) {
       updateFilters(initialFilters, null);
       return;
     }
+    
 
     switch (type) {
       case "move-in-ready":
@@ -189,10 +192,12 @@ export default function PlanetFilters({ onFilterChange }: PlanetFiltersProps) {
                   min="0"
                   max="1"
                   step="0.05"
-                  value={filters.maxScore ?? 0}
+                  value={filters.minScore ?? 0}
                   onChange={(e) =>
                     updateFilters(
-                      { maxScore: parseFloat(e.target.value) },
+                      { minScore: parseFloat(e.target.value),
+                        maxScore: null,
+                      },
                       null,
                     )
                   }
